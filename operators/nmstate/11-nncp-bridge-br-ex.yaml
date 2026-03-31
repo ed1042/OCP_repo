@@ -1,0 +1,27 @@
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  name: bridge-br-ex-policy
+  namespace: openshift-nmstate
+  annotations:
+    argocd.argoproj.io/sync-wave: "10"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  nodeSelector:
+    node-role.kubernetes.io/worker: ""
+    nmstate-bond: "true"
+  desiredState:
+    interfaces:
+    - name: br-ex
+      description: Linux bridge for OpenShift Virtualization bridge binding
+      type: linux-bridge
+      state: up
+      bridge:
+        options:
+          stp:
+            enabled: false
+        port:
+        - name: bond0
+      ipv4:
+        dhcp: true
+        enabled: true

@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../virt/00-namespace.yaml
+- ../virt/01-operatorgroup.yaml
+- ../virt/02-subscription.yaml
+- ../acm/00-namespace.yaml
+- ../acm/01-operatorgroup.yaml
+- ../acm/02-subscription.yaml
+- ../acs/00-namespace.yaml
+- ../acs/01-operatorgroup.yaml
+- ../acs/02-subscription.yaml
+- ../servicemesh/00-namespace-operator.yaml
+- ../servicemesh/01-operatorgroup.yaml
+- ../servicemesh/02-subscription.yaml
+- ../nmstate/00-namespace.yaml
+- ../nmstate/01-operatorgroup.yaml
+- ../nmstate/02-subscription.yaml
+- ../gitops/00-namespace-operator.yaml
+- ../gitops/01-operatorgroup.yaml
+- ../gitops/02-subscription.yaml

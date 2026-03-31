@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../virt/10-hyperconverged.yaml
+- ../acm/10-multiclusterhub.yaml
+- ../acs/10-admin-password-secret.yaml
+- ../acs/11-central.yaml
+- ../acs/12-securedcluster.yaml
+- ../servicemesh/00-namespace-controlplane.yaml
+- ../servicemesh/00-namespace-members.yaml
+- ../servicemesh/10-smcp.yaml
+- ../servicemesh/11-smmr.yaml
+- ../nmstate/10-nncp-bond0.yaml
+- ../nmstate/11-nncp-bridge-br-ex.yaml
+- ../gitops/00-namespace-instance.yaml
+- ../gitops/10-argocd.yaml
+- ../gitops/11-rbac.yaml

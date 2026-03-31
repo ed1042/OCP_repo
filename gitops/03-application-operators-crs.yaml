@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: operators-crs-bootstrap
+  namespace: openshift-gitops
+spec:
+  project: platform-config
+  source:
+    repoURL: https://git.example.com/platform/ocp-iac.git
+    targetRevision: main
+    path: operators/crs
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openshift-operators
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true

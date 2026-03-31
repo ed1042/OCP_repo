@@ -1,0 +1,36 @@
+apiVersion: v1
+baseDomain: example.com
+metadata:
+  name: ocp-prod
+compute:
+- name: worker
+  architecture: amd64
+  hyperthreading: Enabled
+  replicas: 3
+controlPlane:
+  name: master
+  architecture: amd64
+  hyperthreading: Enabled
+  replicas: 3
+networking:
+  networkType: OVNKubernetes
+  machineNetwork:
+  - cidr: 10.0.0.0/16
+  clusterNetwork:
+  - cidr: 10.128.0.0/14
+    hostPrefix: 23
+  serviceNetwork:
+  - 172.30.0.0/16
+platform:
+  none: {}
+proxy:
+  httpProxy: http://proxy.example.com:3128
+  httpsProxy: http://proxy.example.com:3128
+  noProxy: .example.com,localhost,127.0.0.1,10.0.0.0/16,10.128.0.0/14,172.30.0.0/16
+fips: true
+additionalTrustBundle: |
+  -----BEGIN CERTIFICATE-----
+  REPLACE_WITH_PROXY_ORG_CA
+  -----END CERTIFICATE-----
+pullSecret: '{"auths":{"cloud.openshift.com":{"auth":"<REPLACE_WITH_PULL_SECRET>","email":"ops@example.com"}}}'
+sshKey: 'ssh-rsa AAAA...REPLACE_ME... platform-admin@example.com'

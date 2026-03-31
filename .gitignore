@@ -1,0 +1,6 @@
+cluster-install/auth/
+cluster-install/openshift/
+cluster-install/bootstrap.ign
+cluster-install/master.ign
+cluster-install/worker.ign
+cluster-install/metadata.json

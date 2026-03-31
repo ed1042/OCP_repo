@@ -1,0 +1,17 @@
+apiVersion: platform.stackrox.io/v1alpha1
+kind: SecuredCluster
+metadata:
+  name: stackrox-secured-cluster
+  namespace: stackrox
+  annotations:
+    argocd.argoproj.io/sync-wave: "10"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  clusterName: local-cluster
+  centralEndpoint: stackrox-central-services.stackrox:443
+  auditLogs:
+    collection: Auto
+  admissionControl:
+    listenOnCreates: true
+    listenOnUpdates: true
+    timeoutSeconds: 20

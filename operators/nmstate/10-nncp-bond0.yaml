@@ -1,0 +1,29 @@
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  name: bond0-policy
+  namespace: openshift-nmstate
+  annotations:
+    argocd.argoproj.io/sync-wave: "10"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  nodeSelector:
+    node-role.kubernetes.io/worker: ""
+    nmstate-bond: "true"
+  desiredState:
+    interfaces:
+    - name: bond0
+      description: Bonded uplink for VM and pod traffic
+      type: bond
+      state: up
+      mtu: 9000
+      link-aggregation:
+        mode: 802.3ad
+        options:
+          miimon: '100'
+        port:
+        - ens1f0
+        - ens1f1
+      ipv4:
+        dhcp: true
+        enabled: true
